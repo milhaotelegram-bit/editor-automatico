@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fila e Preview de Vídeos — AnimeForge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B2C',
+        'on-primary': '#0B0D12',
+        'primary-container': '#380D00',
+        'on-primary-container': '#FFB59A',
+        'secondary': '#2BD9FE',
+        'on-secondary': '#0B0D12',
+        'secondary-container': '#003641',
+        'on-secondary-container': '#AFECFF',
+        'surface': '#0B0D12',
+        'on-surface': '#F0F0F8',
+        'surface-container-low': '#0F1219',
+        'surface-container': '#141821',
+        'surface-container-high': '#1C222E',
+        'on-surface-variant': '#AAABB2',
+        'outline': '#2E3442',
+        'outline-variant': '#1F2430',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#271500',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mona Sans"', 'sans-serif'],
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Mona Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col md:flex-row bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra Lateral Compacta Compartilhada -->
+    <aside class="w-full md:w-24 md:min-h-[1024px] bg-surface-container-low border-b md:border-b-0 md:border-r border-outline-variant flex md:flex-col items-center justify-between px-gutter-md py-gutter-sm md:py-gutter-lg shrink-0" data-stitch-vh="md:min-h-[1024px]===md:min-h-screen">
+      <div class="flex md:flex-col items-center gap-gutter-lg w-full md:w-auto">
+        <!-- Brand Mark -->
+        <a href="../gerador-de-luta/GeradorDeLuta.html" class="flex flex-col items-center gap-gutter-xs group" aria-label="AnimeForge Estúdio">
+          <div class="w-11 h-11 rounded-md bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">bolt</span>
+          </div>
+          <span class="font-headline text-label-sm text-on-surface tracking-tight" data-design-text-token="label-sm">AnimeForge</span>
+        </a>
+
+        <!-- Navegação Principal -->
+        <nav aria-label="Navegação do estúdio" class="flex md:flex-col items-center gap-gutter-sm">
+          <a href="../gerador-de-luta/GeradorDeLuta.html" class="flex flex-col items-center justify-center gap-gutter-xs w-20 py-2.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">movie_edit</span>
+            <span class="font-label text-label-sm text-center" data-design-text-token="label-sm">Estúdio</span>
+          </a>
+
+          <a href="../banco-de-personagens/BancoDePersonagens.html" class="flex flex-col items-center justify-center gap-gutter-xs w-20 py-2.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">groups</span>
+            <span class="font-label text-label-sm text-center" data-design-text-token="label-sm">Personagens</span>
+          </a>
+
+          <a href="../fila-e-videos/FilaEVideos.html" aria-current="page" class="relative flex flex-col items-center justify-center gap-gutter-xs w-20 py-2.5 rounded-md bg-primary-container border border-primary text-on-primary-container transition-colors duration-state-change">
+            <span class="absolute top-2 right-3 w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">video_library</span>
+            <span class="font-label text-label-sm text-center" data-design-text-token="label-sm">Fila e Vídeos</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Rodapé da Barra -->
+      <div class="hidden md:flex flex-col items-center gap-gutter-xs">
+        <span class="px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">9:16</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">v2.4</span>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <!-- Cabeçalho -->
+      <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Fila e Preview de Vídeos</h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Acompanhe cada etapa do pipeline, copie prompts para o Google Flow e baixe o corte final em 9:16.
+          </p>
+        </div>
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm">1 render ativo</span>
+        </span>
+      </header>
+
+      <!-- Lista de Projetos com Status Visual em Etapas -->
+      <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Duelo no Telhado #04 — Kaito vs Renji</h2>
+              <span class="px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Híbrido Flow</span>
+            </div>
+            <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">30s • 10 cenas • Shōnen Cel-Shaded</p>
+          </div>
+
+          <!-- Pipeline em 6 Etapas -->
+          <ol class="flex flex-wrap items-center gap-gutter-xs" aria-label="Etapas do pipeline">
+            <li class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high border border-success text-success font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm">Roteiro</span>
+            </li>
+            <span class="text-on-surface-variant" aria-hidden="true">→</span>
+            <li class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high border border-success text-success font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm">Storyboard</span>
+            </li>
+            <span class="text-on-surface-variant" aria-hidden="true">→</span>
+            <li class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high border border-success text-success font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm">Imagens</span>
+            </li>
+            <span class="text-on-surface-variant" aria-hidden="true">→</span>
+            <li class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">sync</span>
+              <span data-design-text-token="label-sm">Animação</span>
+            </li>
+            <span class="text-on-surface-variant" aria-hidden="true">→</span>
+            <li class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm">
+              <span data-design-text-token="label-sm">Áudio</span>
+            </li>
+            <span class="text-on-surface-variant" aria-hidden="true">→</span>
+            <li class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm">
+              <span data-design-text-token="label-sm">Render FFmpeg</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Outros Jobs Compactos -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <div role="button" tabindex="0" class="px-gutter-md py-2.5 rounded bg-surface-container-low border border-outline-variant hover:border-outline flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Emboscada na Floresta #03</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">20s • Sora vs Daichi</span>
+            </div>
+            <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Render FFmpeg ✓</span>
+          </div>
+          <div role="button" tabindex="0" class="px-gutter-md py-2.5 rounded bg-surface-container-low border border-outline-variant hover:border-outline flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Ruínas ao Pôr do Sol #02</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">40s • Kaito vs Daichi</span>
+            </div>
+            <span class="font-label text-label-sm text-warning" data-design-text-token="label-sm">Aguardando Áudio</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detalhes do Job Selecionado: Lista de Cenas + Upload Google Flow à Esquerda | Player 9:16 à Direita -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Coluna Esquerda: Lista de Cenas + Upload Drag & Drop -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Cenas do Storyboard (10)</h2>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">2 cenas marcadas como Clímax Flow</span>
+          </div>
+
+          <!-- Lista de Cenas -->
+          <div class="flex flex-col gap-gutter-sm">
+
+            <!-- Cena 01 -->
+            <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">CENA 01 • 00:00 – 00:03</span>
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Abertura</span>
+                </div>
+                <button type="button" class="copy-prompt-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-high border border-outline text-on-surface hover:border-secondary font-label text-label-sm transition-colors duration-state-change" data-prompt="Kaito em pé no parapeito do prédio sob chuva intensa, relâmpagos azuis iluminando o rosto, plano contra-plongée dramático.">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-sm">Copiar prompt</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm pt-gutter-xs">
+                <div class="bg-surface-container-low rounded p-2.5 border border-outline-variant">
+                  <span class="font-label text-label-sm text-on-surface-variant block mb-1" data-design-text-token="label-sm">Prompt de Imagem</span>
+                  <p class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Kaito no telhado chuvoso, aura azul elétrica, ângulo baixo 9:16 cel-shaded.</p>
+                </div>
+                <div class="bg-surface-container-low rounded p-2.5 border border-outline-variant">
+                  <span class="font-label text-label-sm text-on-surface-variant block mb-1" data-design-text-token="label-sm">Prompt de Movimento</span>
+                  <p class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Zoom lento no olhar, gotas de chuva em câmera lenta, capa esvoaçando.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Cena 03 (Clímax Flow) -->
+            <article class="bg-surface-container border border-secondary rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">CENA 03 • 00:06 – 00:11</span>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Clímax Flow</span>
+                  </span>
+                </div>
+                <button type="button" class="copy-prompt-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-secondary-container border border-secondary text-on-secondary-container hover:opacity-90 font-label text-label-sm transition-opacity duration-state-change" data-prompt="Choque frontal entre lâmina relâmpago azul e punho flamejante laranja no centro do telhado, ondas de choque partindo a água no chão, 60fps.">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-sm">Copiar prompt</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm pt-gutter-xs">
+                <div class="bg-surface-container-low rounded p-2.5 border border-outline-variant">
+                  <span class="font-label text-label-sm text-on-surface-variant block mb-1" data-design-text-token="label-sm">Prompt de Imagem</span>
+                  <p class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Colisão aérea Kaito vs Renji, faíscas azuis contra fogo laranja, linhas de velocidade.</p>
+                </div>
+                <div class="bg-surface-container-low rounded p-2.5 border border-outline-variant">
+                  <span class="font-label text-label-sm text-on-surface-variant block mb-1" data-design-text-token="label-sm">Prompt de Movimento</span>
+                  <p class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Câmera orbital 180° ultrarrápida com impacto em câmera lenta no frame 48.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Cena 06 (Clímax Flow) -->
+            <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">CENA 06 • 00:18 – 00:24</span>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Clímax Flow</span>
+                  </span>
+                </div>
+                <button type="button" class="copy-prompt-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-secondary-container border border-secondary text-on-secondary-container hover:opacity-90 font-label text-label-sm transition-opacity duration-state-change" data-prompt="Explosão final de energia dupla abrindo as nuvens de chuva acima de Tóquio, silhuetas em alto contraste.">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-sm">Copiar prompt</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm pt-gutter-xs">
+                <div class="bg-surface-container-low rounded p-2.5 border border-outline-variant">
+                  <span class="font-label text-label-sm text-on-surface-variant block mb-1" data-design-text-token="label-sm">Prompt de Imagem</span>
+                  <p class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Golpe final com pilar de luz laranja e azul cortando a tempestade noturna.</p>
+                </div>
+                <div class="bg-surface-container-low rounded p-2.5 border border-outline-variant">
+                  <span class="font-label text-label-sm text-on-surface-variant block mb-1" data-design-text-token="label-sm">Prompt de Movimento</span>
+                  <p class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Afastamento vertical rápido revelando a cidade inteira sob o clarão.</p>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Área de Arrastar e Soltar para Substituir Cena com MP4 do Google Flow -->
+          <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Substituir Cena com Clipe do Google Flow</h3>
+              <label class="flex items-center gap-gutter-xs">
+                <span class="sr-only">Selecionar cena para substituir</span>
+                <select class="rounded bg-surface-container-low border border-outline px-2.5 py-1 font-mono text-mono-sm text-on-surface focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                  <option>Cena 03 (Clímax Flow)</option>
+                  <option>Cena 06 (Clímax Flow)</option>
+                  <option>Cena 01 (Abertura)</option>
+                </select>
+              </label>
+            </div>
+
+            <div id="flow-dropzone" class="rounded-md bg-surface-container-low border-2 border-dashed border-outline hover:border-secondary p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-sm cursor-pointer transition-colors duration-state-change">
+              <div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">upload_file</span>
+              </div>
+              <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Arraste e solte o arquivo MP4 vindo do Google Flow aqui</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Formato vertical 9:16 (MP4/H.264) • O áudio e os cortes FFmpeg serão sincronizados automaticamente.</p>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Coluna Direita: Player Vertical 9:16 do Vídeo Final + Botão Baixar MP4 -->
+        <aside class="lg:col-span-4 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Player Final 9:16</h2>
+            <span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">1080×1920</span>
+          </header>
+
+          <!-- Player Vertical 9:16 -->
+          <div class="w-full max-w-xs mx-auto aspect-[9/16] rounded-lg bg-surface-container-low border border-outline overflow-hidden relative flex flex-col justify-end">
+            <img src="images/image_1.png" alt="Frame da luta Kaito vs Renji no telhado chuvoso" class="absolute inset-0 w-full h-full object-cover">
+            <div class="relative z-10 bg-surface-container/90 border-t border-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+              <!-- Barra de Progresso -->
+              <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+                <div class="w-1/2 h-full bg-primary rounded-full"></div>
+              </div>
+              <!-- Controles do Player -->
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" id="play-toggle" aria-label="Reproduzir ou pausar vídeo" class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  </button>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">00:14 / 00:30</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs text-on-surface-variant">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">fullscreen</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="download-mp4-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Baixar MP4</span>
+          </button>
+          <p class="font-mono text-mono-sm text-on-surface-variant text-center tabular-nums" data-design-text-token="mono-sm">MP4 H.264 • 60fps • 24,8 MB</p>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.copy-prompt-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-prompt') || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () {});
+          }
+          var label = btn.querySelector('[data-design-text-token="label-sm"]');
+          if (label) {
+            label.textContent = 'Prompt copiado ✓';
+            setTimeout(function () {
+              label.textContent = 'Copiar prompt';
+            }, 1600);
+          }
+        });
+      });
+
+      var playBtn = document.getElementById('play-toggle');
+      if (playBtn) {
+        var playing = false;
+        playBtn.addEventListener('click', function () {
+          playing = !playing;
+          var icon = playBtn.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = playing ? 'pause' : 'play_arrow';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

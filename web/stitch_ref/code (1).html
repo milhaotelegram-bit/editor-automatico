@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banco de Personagens — AnimeForge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B2C',
+        'on-primary': '#0B0D12',
+        'primary-container': '#380D00',
+        'on-primary-container': '#FFB59A',
+        'secondary': '#2BD9FE',
+        'on-secondary': '#0B0D12',
+        'secondary-container': '#003641',
+        'on-secondary-container': '#AFECFF',
+        'surface': '#0B0D12',
+        'on-surface': '#F0F0F8',
+        'surface-container-low': '#0F1219',
+        'surface-container': '#141821',
+        'surface-container-high': '#1C222E',
+        'on-surface-variant': '#AAABB2',
+        'outline': '#2E3442',
+        'outline-variant': '#1F2430',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#271500',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mona Sans"', 'sans-serif'],
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Mona Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col md:flex-row bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra Lateral Compacta Compartilhada -->
+    <aside class="w-full md:w-24 md:min-h-[1024px] bg-surface-container-low border-b md:border-b-0 md:border-r border-outline-variant flex md:flex-col items-center justify-between px-gutter-md py-gutter-sm md:py-gutter-lg shrink-0" data-stitch-vh="md:min-h-[1024px]===md:min-h-screen">
+      <div class="flex md:flex-col items-center gap-gutter-lg w-full md:w-auto">
+        <!-- Brand Mark -->
+        <a href="../gerador-de-luta/GeradorDeLuta.html" class="flex flex-col items-center gap-gutter-xs group" aria-label="AnimeForge Estúdio">
+          <div class="w-11 h-11 rounded-md bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">bolt</span>
+          </div>
+          <span class="font-headline text-label-sm text-on-surface tracking-tight" data-design-text-token="label-sm">AnimeForge</span>
+        </a>
+
+        <!-- Navegação Principal -->
+        <nav aria-label="Navegação do estúdio" class="flex md:flex-col items-center gap-gutter-sm">
+          <a href="../gerador-de-luta/GeradorDeLuta.html" class="flex flex-col items-center justify-center gap-gutter-xs w-20 py-2.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">movie_edit</span>
+            <span class="font-label text-label-sm text-center" data-design-text-token="label-sm">Estúdio</span>
+          </a>
+
+          <a href="../banco-de-personagens/BancoDePersonagens.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs w-20 py-2.5 rounded-md bg-primary-container border border-primary text-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">groups</span>
+            <span class="font-label text-label-sm text-center" data-design-text-token="label-sm">Personagens</span>
+          </a>
+
+          <a href="../fila-e-videos/FilaEVideos.html" class="relative flex flex-col items-center justify-center gap-gutter-xs w-20 py-2.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="absolute top-2 right-3 w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-title-md">video_library</span>
+            <span class="font-label text-label-sm text-center" data-design-text-token="label-sm">Fila e Vídeos</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Rodapé da Barra -->
+      <div class="hidden md:flex flex-col items-center gap-gutter-xs">
+        <span class="px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">9:16</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">v2.4</span>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <!-- Cabeçalho -->
+      <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Banco de Personagens</h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Lutadores originais salvos com trava de consistência visual para manter traço, roupa e aura fiéis em todas as cenas.
+          </p>
+        </div>
+        <button type="button" id="focus-new-char" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-lg">Novo Personagem</span>
+        </button>
+      </header>
+
+      <!-- Grid: Grade de Personagens à Esquerda + Painel Lateral "Novo Personagem" à Direita -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Grade de Cartões de Personagens Salvos -->
+        <section class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+
+          <!-- Card 1: Kaito -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <img src="images/image_1.png" alt="Kaito Kurogane" class="w-16 h-16 rounded object-cover border border-secondary shrink-0">
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Kaito Kurogane</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Estilo: Espada Relâmpago</p>
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-secondary" data-design-text-token="label-sm">
+                    <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+                    Aura Azul-Elétrico
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Paleta</span>
+                <div class="flex items-center gap-1.5" aria-label="Paleta de cores de Kaito">
+                  <span class="w-4 h-4 rounded-sm bg-surface border border-outline" title="Grafite"></span>
+                  <span class="w-4 h-4 rounded-sm bg-secondary" title="Azul-Elétrico"></span>
+                  <span class="w-4 h-4 rounded-sm bg-on-surface" title="Prata"></span>
+                </div>
+              </div>
+            </div>
+            <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <button type="button" class="flex-1 px-gutter-md py-1.5 rounded bg-surface-container-high border border-outline text-on-surface hover:border-secondary font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Editar</span>
+              </button>
+              <button type="button" class="flex-1 px-gutter-md py-1.5 rounded bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Duplicar</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 2: Renji -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <img src="images/image_2.png" alt="Renji Kazama" class="w-16 h-16 rounded object-cover border border-primary shrink-0">
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Renji Kazama</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Estilo: Punho Vulcânico</p>
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-primary" data-design-text-token="label-sm">
+                    <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+                    Aura Laranja-Fogo
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Paleta</span>
+                <div class="flex items-center gap-1.5" aria-label="Paleta de cores de Renji">
+                  <span class="w-4 h-4 rounded-sm bg-primary" title="Laranja-Energia"></span>
+                  <span class="w-4 h-4 rounded-sm bg-error" title="Carmesim"></span>
+                  <span class="w-4 h-4 rounded-sm bg-surface-container-high border border-outline" title="Carvão"></span>
+                </div>
+              </div>
+            </div>
+            <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <button type="button" class="flex-1 px-gutter-md py-1.5 rounded bg-surface-container-high border border-outline text-on-surface hover:border-secondary font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Editar</span>
+              </button>
+              <button type="button" class="flex-1 px-gutter-md py-1.5 rounded bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Duplicar</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 3: Sora -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <img src="images/image_3.png" alt="Sora Tachibana" class="w-16 h-16 rounded object-cover border border-secondary shrink-0">
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sora Tachibana</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Estilo: Lâmina de Vento</p>
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-secondary" data-design-text-token="label-sm">
+                    <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+                    Aura Ciano-Vendaval
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Paleta</span>
+                <div class="flex items-center gap-1.5" aria-label="Paleta de cores de Sora">
+                  <span class="w-4 h-4 rounded-sm bg-on-surface" title="Prata"></span>
+                  <span class="w-4 h-4 rounded-sm bg-secondary" title="Ciano"></span>
+                  <span class="w-4 h-4 rounded-sm bg-surface-container-low border border-outline" title="Obsidiana"></span>
+                </div>
+              </div>
+            </div>
+            <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <button type="button" class="flex-1 px-gutter-md py-1.5 rounded bg-surface-container-high border border-outline text-on-surface hover:border-secondary font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Editar</span>
+              </button>
+              <button type="button" class="flex-1 px-gutter-md py-1.5 rounded bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Duplicar</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 4: Daichi -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <img src="images/image_4.png" alt="Daichi Vance" class="w-16 h-16 rounded object-cover border border-warning shrink-0">
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Daichi Vance</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Estilo: Impacto Sísmico</p>
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-warning" data-design-text-token="label-sm">
+                    <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+                    Aura Âmbar-Rocha
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Paleta</span>
+                <div class="flex items-center gap-1.5" aria-label="Paleta de cores de Daichi">
+                  <span class="w-4 h-4 rounded-sm bg-warning" title="Âmbar"></span>
+                  <span class="w-4 h-4 rounded-sm bg-primary" title="Laranja"></span>
+                  <span class="w-4 h-4 rounded-sm bg-surface-container-high border border-outline" title="Grafite"></span>
+                </div>
+              </div>
+            </div>
+            <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <button type="button" class="flex-1 px-gutter-md py-1.5 rounded bg-surface-container-high border border-outline text-on-surface hover:border-secondary font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Editar</span>
+              </button>
+              <button type="button" class="flex-1 px-gutter-md py-1.5 rounded bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Duplicar</span>
+              </button>
+            </footer>
+          </article>
+
+        </section>
+
+        <!-- Painel Lateral "Novo Personagem" -->
+        <aside class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">badge</span>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Novo Personagem</h2>
+            </div>
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">ID #005</span>
+          </header>
+
+          <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Nome</span>
+                <input id="char-name-input" type="text" value="Akira Shinonome" class="w-full rounded bg-surface-container-low border border-outline px-3 py-2 text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Idade aparente</span>
+                <input type="text" value="19 anos" class="w-full rounded bg-surface-container-low border border-outline px-3 py-2 text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Cabelo</span>
+                <input type="text" value="Branco espetado com mecha laranja" class="w-full rounded bg-surface-container-low border border-outline px-3 py-2 text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Roupa</span>
+                <input type="text" value="Jaqueta tática preta e manoplas" class="w-full rounded bg-surface-container-low border border-outline px-3 py-2 text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Cor / tipo de energia</span>
+                <input type="text" value="Laranja-energia / Plasma solar" class="w-full rounded bg-surface-container-low border border-outline px-3 py-2 text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Golpe assinatura</span>
+                <input type="text" value="Meteoro Carmesim em Zero-G" class="w-full rounded bg-surface-container-low border border-outline px-3 py-2 text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Personalidade da voz</span>
+              <input type="text" value="Confiante, grave e intensa durante ataques especiais" class="w-full rounded bg-surface-container-low border border-outline px-3 py-2 text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+            </label>
+
+            <!-- Espaço para Imagem de Referência Fixa (Consistency Lock) -->
+            <div class="rounded-md bg-surface-container-low border border-outline p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Imagem de Referência Fixa</span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-2.5 py-0.5 rounded-full bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">lock</span>
+                  <span data-design-text-token="label-sm">Consistency Lock</span>
+                </span>
+              </div>
+              <img src="images/image_5.png" alt="Ficha visual de referência fixa do personagem" class="w-full h-36 object-cover rounded border border-outline-variant">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Seed fixa #88412 • Frente &amp; Perfil</span>
+                <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Travado</span>
+              </div>
+            </div>
+
+            <button type="button" id="generate-sheet-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_fix_high</span>
+              <span data-design-text-token="label-lg">Gerar Ficha Visual</span>
+            </button>
+          </form>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var focusBtn = document.getElementById('focus-new-char');
+      var nameInput = document.getElementById('char-name-input');
+      if (focusBtn && nameInput) {
+        focusBtn.addEventListener('click', function () {
+          nameInput.focus();
+          nameInput.select();
+        });
+      }
+      var genBtn = document.getElementById('generate-sheet-btn');
+      if (genBtn) {
+        genBtn.addEventListener('click', function () {
+          var label = genBtn.querySelector('[data-design-text-token="label-lg"]');
+          if (label) {
+            label.textContent = 'Ficha Visual Atualizada ✓';
+            setTimeout(function () {
+              label.textContent = 'Gerar Ficha Visual';
+            }, 1800);
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

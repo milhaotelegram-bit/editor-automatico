@@ -1,0 +1,483 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Luta — AnimeForge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B2C',
+        'on-primary': '#0B0D12',
+        'primary-container': '#380D00',
+        'on-primary-container': '#FFB59A',
+        'secondary': '#2BD9FE',
+        'on-secondary': '#0B0D12',
+        'secondary-container': '#003641',
+        'on-secondary-container': '#AFECFF',
+        'surface': '#0B0D12',
+        'on-surface': '#F0F0F8',
+        'surface-container-low': '#0F1219',
+        'surface-container': '#141821',
+        'surface-container-high': '#1C222E',
+        'on-surface-variant': '#AAABB2',
+        'outline': '#2E3442',
+        'outline-variant': '#1F2430',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#271500',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mona Sans"', 'sans-serif'],
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Mona Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col md:flex-row bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra Lateral Compacta Compartilhada -->
+    <aside class="w-full md:w-24 md:min-h-[1024px] bg-surface-container-low border-b md:border-b-0 md:border-r border-outline-variant flex md:flex-col items-center justify-between px-gutter-md py-gutter-sm md:py-gutter-lg shrink-0" data-stitch-vh="md:min-h-[1024px]===md:min-h-screen">
+      <div class="flex md:flex-col items-center gap-gutter-lg w-full md:w-auto">
+        <!-- Brand Mark -->
+        <a href="../gerador-de-luta/GeradorDeLuta.html" class="flex flex-col items-center gap-gutter-xs group" aria-label="AnimeForge Estúdio">
+          <div class="w-11 h-11 rounded-md bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">bolt</span>
+          </div>
+          <span class="font-headline text-label-sm text-on-surface tracking-tight" data-design-text-token="label-sm">AnimeForge</span>
+        </a>
+
+        <!-- Navegação Principal -->
+        <nav aria-label="Navegação do estúdio" class="flex md:flex-col items-center gap-gutter-sm">
+          <a href="../gerador-de-luta/GeradorDeLuta.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs w-20 py-2.5 rounded-md bg-primary-container border border-primary text-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">movie_edit</span>
+            <span class="font-label text-label-sm text-center" data-design-text-token="label-sm">Estúdio</span>
+          </a>
+
+          <a href="../banco-de-personagens/BancoDePersonagens.html" class="flex flex-col items-center justify-center gap-gutter-xs w-20 py-2.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">groups</span>
+            <span class="font-label text-label-sm text-center" data-design-text-token="label-sm">Personagens</span>
+          </a>
+
+          <a href="../fila-e-videos/FilaEVideos.html" class="relative flex flex-col items-center justify-center gap-gutter-xs w-20 py-2.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="absolute top-2 right-3 w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-title-md">video_library</span>
+            <span class="font-label text-label-sm text-center" data-design-text-token="label-sm">Fila e Vídeos</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Rodapé da Barra -->
+      <div class="hidden md:flex flex-col items-center gap-gutter-xs">
+        <span class="px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">9:16</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">v2.4</span>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <!-- Cabeçalho da Tela -->
+      <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Gerador de Luta</h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Configure o roteiro, lutadores e estilo para gerar um vídeo shōnen vertical pronto para redes sociais.
+          </p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-sm">Motor Shōnen 2.4</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Grid Principal: Configuração à Esquerda + Preview 9:16 à Direita -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Coluna Esquerda: Controles do Estúdio -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+          <!-- 1. Ideia / Sinopse da Luta -->
+          <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">edit_note</span>
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ideia ou Sinopse da Luta</h2>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm" id="char-count">198 / 500</span>
+            </header>
+
+            <textarea id="fight-synopsis" rows="4" class="w-full rounded bg-surface-container-low border border-outline px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none resize-none" placeholder="Descreva a coreografia, o clímax e a virada da batalha...">Kaito salta entre prédios sob chuva intensa e bloqueia o soco flamejante de Renji com sua lâmina elétrica. No clímax, os dois liberam suas auras máximas e colidem no centro do telhado em câmera lenta.</textarea>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Exemplos clicáveis:</span>
+              <button type="button" class="example-chip px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant hover:border-secondary text-on-surface font-label text-label-sm transition-colors duration-state-change" data-prompt="Kaito salta entre prédios sob chuva intensa e bloqueia o soco flamejante de Renji com sua lâmina elétrica. No clímax, os dois liberam suas auras máximas e colidem no centro do telhado em câmera lenta.">
+                <span data-design-text-token="label-sm">Choque no telhado chuvoso</span>
+              </button>
+              <button type="button" class="example-chip px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant hover:border-secondary text-on-surface font-label text-label-sm transition-colors duration-state-change" data-prompt="Sora usa rajadas de vento para desviar dos golpes sísmicos de Daichi entre colunas quebradas ao pôr do sol, finalizando com um chute giratório aéreo que parte a arena ao meio.">
+                <span data-design-text-token="label-sm">Virada nas ruínas ao pôr do sol</span>
+              </button>
+              <button type="button" class="example-chip px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant hover:border-secondary text-on-surface font-label text-label-sm transition-colors duration-state-change" data-prompt="Emboscada noturna na floresta: olhos brilhando na névoa, troca ultrarrápida de golpes invisíveis com rastros de energia laranja e azul cortando as árvores.">
+                <span data-design-text-token="label-sm">Emboscada em alta velocidade</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 2. Seletores de 2 Personagens Originais Salvos -->
+          <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">swords</span>
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Lutadores Selecionados</h2>
+              </div>
+              <a href="../banco-de-personagens/BancoDePersonagens.html" class="font-label text-label-sm text-secondary hover:underline" data-design-text-token="label-sm">Gerenciar personagens →</a>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <!-- Lutador 1 -->
+              <div class="bg-surface-container-low border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Lutador 01</span>
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                    Aura Azul-Elétrico
+                  </span>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <img src="images/image_1.png" alt="Avatar de Kaito Kurogane" class="w-14 h-14 rounded object-cover border border-secondary shrink-0">
+                  <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+                    <label class="sr-only" for="fighter-1-select">Selecionar Lutador 01</label>
+                    <select id="fighter-1-select" class="w-full rounded bg-surface-container border border-outline-variant px-2.5 py-1.5 font-title text-title-md text-on-surface focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                      <option value="kaito" selected>Kaito Kurogane</option>
+                      <option value="sora">Sora Tachibana</option>
+                      <option value="renji">Renji Kazama</option>
+                      <option value="daichi">Daichi Vance</option>
+                    </select>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Espada Relâmpago • Nível S</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Lutador 2 -->
+              <div class="bg-surface-container-low border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Lutador 02</span>
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+                    Aura Laranja-Fogo
+                  </span>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <img src="images/image_2.png" alt="Avatar de Renji Kazama" class="w-14 h-14 rounded object-cover border border-primary shrink-0">
+                  <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+                    <label class="sr-only" for="fighter-2-select">Selecionar Lutador 02</label>
+                    <select id="fighter-2-select" class="w-full rounded bg-surface-container border border-outline-variant px-2.5 py-1.5 font-title text-title-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <option value="renji" selected>Renji Kazama</option>
+                      <option value="daichi">Daichi Vance</option>
+                      <option value="kaito">Kaito Kurogane</option>
+                      <option value="sora">Sora Tachibana</option>
+                    </select>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Punho Vulcânico • Nível S</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Cenário e Estilo Visual -->
+          <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+            <!-- Cenário -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">landscape</span>
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Cenário da Batalha</h2>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm" role="radiogroup" aria-label="Cenário">
+                <button type="button" class="scenario-btn active px-3 py-2.5 rounded bg-primary-container border border-primary text-on-primary-container font-label text-label-sm text-left flex items-center gap-gutter-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">rainy</span>
+                  <span data-design-text-token="label-sm">Telhado na chuva</span>
+                </button>
+                <button type="button" class="scenario-btn px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant hover:border-outline text-on-surface-variant font-label text-label-sm text-left flex items-center gap-gutter-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">wb_twilight</span>
+                  <span data-design-text-token="label-sm">Ruínas ao pôr do sol</span>
+                </button>
+                <button type="button" class="scenario-btn px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant hover:border-outline text-on-surface-variant font-label text-label-sm text-left flex items-center gap-gutter-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">stadium</span>
+                  <span data-design-text-token="label-sm">Arena de pedra</span>
+                </button>
+                <button type="button" class="scenario-btn px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant hover:border-outline text-on-surface-variant font-label text-label-sm text-left flex items-center gap-gutter-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">forest</span>
+                  <span data-design-text-token="label-sm">Floresta noturna</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Estilo Visual -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">palette</span>
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Estilo Visual</h2>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm" role="radiogroup" aria-label="Estilo visual">
+                <button type="button" class="style-btn active px-3 py-2.5 rounded bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-sm text-left transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Shōnen clássico cel-shaded</span>
+                </button>
+                <button type="button" class="style-btn px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant hover:border-outline text-on-surface-variant font-label text-label-sm text-left transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Neon cyberpunk anime</span>
+                </button>
+                <button type="button" class="style-btn px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant hover:border-outline text-on-surface-variant font-label text-label-sm text-left transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Traço forte alto contraste</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Duração e Modo de Animação + Botão Principal -->
+          <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-start">
+              <!-- Duração -->
+              <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Duração</span>
+                <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+                  <div role="tablist" aria-label="Duração do vídeo" class="inline-flex p-1 rounded bg-surface-container-low border border-outline-variant gap-gutter-xs">
+                    <button role="tab" type="button" aria-selected="false" data-duration="20s" data-cuts="6 a 8 cortes" class="duration-tab px-gutter-md py-1.5 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change tabular-nums">
+                      <span data-design-text-token="label-lg">20s</span>
+                    </button>
+                    <button role="tab" type="button" aria-selected="true" data-duration="30s" data-cuts="8 a 12 cortes" class="duration-tab px-gutter-md py-1.5 rounded-sm font-label text-label-lg bg-primary text-on-primary transition-colors duration-state-change tabular-nums">
+                      <span data-design-text-token="label-lg">30s</span>
+                    </button>
+                    <button role="tab" type="button" aria-selected="false" data-duration="40s" data-cuts="12 a 15 cortes" class="duration-tab px-gutter-md py-1.5 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change tabular-nums">
+                      <span data-design-text-token="label-lg">40s</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Modo de Animação -->
+              <div class="md:col-span-8 flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Modo de Animação</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <button type="button" id="mode-auto" class="mode-btn px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-outline text-left flex items-center gap-gutter-sm transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">100% Automático (Grátis)</span>
+                  </button>
+                  <button type="button" id="mode-hybrid" class="mode-btn px-3 py-2.5 rounded bg-secondary-container border border-secondary text-on-secondary-container text-left flex items-center gap-gutter-sm transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Híbrido (Exportar cenas clímax para Google Flow)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botão Principal -->
+            <div class="pt-gutter-sm border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Tempo estimado de geração: <span class="font-mono text-on-surface tabular-nums" data-design-text-token="mono-sm">~1 min 40s</span>
+              </p>
+              <a href="../fila-e-videos/FilaEVideos.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">movie_creation</span>
+                <span data-design-text-token="label-lg">Gerar Storyboard e Vídeo</span>
+              </a>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Coluna Direita: Painel de Preview Vertical 9:16 -->
+        <aside class="lg:col-span-4 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Prévia Vertical 9:16</h2>
+            <span id="cuts-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-2.5 py-1 rounded-full bg-primary-container border border-primary text-on-primary-container font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">8 a 12 cortes</span>
+            </span>
+          </header>
+
+          <!-- Moldura 9:16 Vazia / Esboço -->
+          <div class="w-full max-w-xs mx-auto aspect-[9/16] rounded-lg bg-surface-container-low border-2 border-dashed border-outline p-gutter-md flex flex-col justify-between">
+            <!-- Topo Safe Zone -->
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1080×1920</span>
+              <span class="px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-mono text-mono-sm" id="preview-mode-tag" data-design-text-token="mono-sm">HÍBRIDO FLOW</span>
+            </div>
+
+            <!-- Centro Esboço Wireframe -->
+            <div class="flex flex-col items-center justify-center text-center gap-gutter-md my-auto px-gutter-sm">
+              <div class="w-16 h-16 rounded-full bg-surface-container border border-outline flex items-center justify-center text-on-surface-variant">
+                <span class="material-symbols-outlined text-display-lg" aria-hidden="true">view_carousel</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Esboço do Storyboard</p>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  O roteiro visual e os quadros-chave aparecerão aqui assim que a geração iniciar.
+                </p>
+              </div>
+              <!-- Barras de Esboço de Cortes -->
+              <div class="w-full grid grid-cols-4 gap-gutter-xs pt-gutter-sm">
+                <div class="h-1.5 rounded-full bg-primary"></div>
+                <div class="h-1.5 rounded-full bg-outline"></div>
+                <div class="h-1.5 rounded-full bg-secondary"></div>
+                <div class="h-1.5 rounded-full bg-outline"></div>
+              </div>
+            </div>
+
+            <!-- Rodapé Safe Zone -->
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" id="preview-duration-tag" data-design-text-token="mono-sm">00:30 • 60fps</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Zona Segura Reels</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var textarea = document.getElementById('fight-synopsis');
+      var charCount = document.getElementById('char-count');
+      function updateCount() {
+        if (textarea && charCount) {
+          charCount.textContent = textarea.value.length + ' / 500';
+        }
+      }
+      if (textarea) {
+        textarea.addEventListener('input', updateCount);
+        updateCount();
+      }
+
+      document.querySelectorAll('.example-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (textarea) {
+            textarea.value = btn.getAttribute('data-prompt') || '';
+            updateCount();
+          }
+        });
+      });
+
+      document.querySelectorAll('.scenario-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.scenario-btn').forEach(function (b) {
+            b.className = 'scenario-btn px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant hover:border-outline text-on-surface-variant font-label text-label-sm text-left flex items-center gap-gutter-sm transition-colors duration-state-change';
+          });
+          btn.className = 'scenario-btn active px-3 py-2.5 rounded bg-primary-container border border-primary text-on-primary-container font-label text-label-sm text-left flex items-center gap-gutter-sm transition-colors duration-state-change';
+        });
+      });
+
+      document.querySelectorAll('.style-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.style-btn').forEach(function (b) {
+            b.className = 'style-btn px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant hover:border-outline text-on-surface-variant font-label text-label-sm text-left transition-colors duration-state-change';
+          });
+          btn.className = 'style-btn active px-3 py-2.5 rounded bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-sm text-left transition-colors duration-state-change';
+        });
+      });
+
+      var cutsBadge = document.getElementById('cuts-badge');
+      var durTag = document.getElementById('preview-duration-tag');
+      document.querySelectorAll('.duration-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.duration-tab').forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'duration-tab px-gutter-md py-1.5 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change tabular-nums';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'duration-tab px-gutter-md py-1.5 rounded-sm font-label text-label-lg bg-primary text-on-primary transition-colors duration-state-change tabular-nums';
+          var cuts = tab.getAttribute('data-cuts');
+          var dur = tab.getAttribute('data-duration');
+          if (cutsBadge) cutsBadge.querySelector('span').textContent = cuts;
+          if (durTag) durTag.textContent = '00:' + dur.replace('s', '') + ' • 60fps';
+        });
+      });
+
+      var modeAuto = document.getElementById('mode-auto');
+      var modeHybrid = document.getElementById('mode-hybrid');
+      var modeTag = document.getElementById('preview-mode-tag');
+      if (modeAuto && modeHybrid) {
+        modeAuto.addEventListener('click', function () {
+          modeAuto.className = 'mode-btn px-3 py-2.5 rounded bg-primary-container border border-primary text-on-primary-container text-left flex items-center gap-gutter-sm transition-colors duration-state-change';
+          modeHybrid.className = 'mode-btn px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-outline text-left flex items-center gap-gutter-sm transition-colors duration-state-change';
+          if (modeTag) modeTag.textContent = 'AUTO GRÁTIS';
+        });
+        modeHybrid.addEventListener('click', function () {
+          modeHybrid.className = 'mode-btn px-3 py-2.5 rounded bg-secondary-container border border-secondary text-on-secondary-container text-left flex items-center gap-gutter-sm transition-colors duration-state-change';
+          modeAuto.className = 'mode-btn px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-outline text-left flex items-center gap-gutter-sm transition-colors duration-state-change';
+          if (modeTag) modeTag.textContent = 'HÍBRIDO FLOW';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
