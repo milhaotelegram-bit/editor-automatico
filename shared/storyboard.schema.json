@@ -1,0 +1,168 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "AnimeForge Storyboard",
+    "type": "object",
+    "required": [
+        "title",
+        "style_preset",
+        "aspect_ratio",
+        "total_duration_sec",
+        "characters",
+        "scenes"
+    ],
+    "properties": {
+        "title": {
+            "type": "string",
+            "maxLength": 50
+        },
+        "style_preset": {
+            "type": "string"
+        },
+        "aspect_ratio": {
+            "type": "string",
+            "const": "9:16"
+        },
+        "total_duration_sec": {
+            "type": "integer",
+            "minimum": 15,
+            "maximum": 60
+        },
+        "characters": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "name",
+                    "visual_lock",
+                    "voice_style"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "visual_lock": {
+                        "type": "string"
+                    },
+                    "voice_style": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "scenes": {
+            "type": "array",
+            "minItems": 6,
+            "maxItems": 15,
+            "items": {
+                "type": "object",
+                "required": [
+                    "index",
+                    "duration_sec",
+                    "shot_type",
+                    "is_flow_highlight",
+                    "image_prompt",
+                    "motion_prompt",
+                    "dialogue_ptbr",
+                    "narration_ptbr",
+                    "sfx",
+                    "fx"
+                ],
+                "properties": {
+                    "index": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "duration_sec": {
+                        "type": "integer",
+                        "minimum": 2,
+                        "maximum": 5
+                    },
+                    "shot_type": {
+                        "type": "string",
+                        "enum": [
+                            "close-up",
+                            "extreme_close-up",
+                            "wide_shot",
+                            "low_angle",
+                            "dutch_angle",
+                            "over_the_shoulder"
+                        ]
+                    },
+                    "is_flow_highlight": {
+                        "type": "boolean"
+                    },
+                    "image_prompt": {
+                        "type": "string"
+                    },
+                    "motion_prompt": {
+                        "type": "string"
+                    },
+                    "dialogue_ptbr": {
+                        "type": "string"
+                    },
+                    "narration_ptbr": {
+                        "type": "string"
+                    },
+                    "sfx": {
+                        "type": "string",
+                        "enum": [
+                            "energy_charge",
+                            "whoosh",
+                            "punch_impact",
+                            "shockwave",
+                            "thunder",
+                            "explosion",
+                            "none"
+                        ]
+                    },
+                    "fx": {
+                        "type": "object",
+                        "required": [
+                            "impact_frame",
+                            "camera_shake",
+                            "hitstop_ms",
+                            "speed_lines",
+                            "zoom_pan"
+                        ],
+                        "properties": {
+                            "impact_frame": {
+                                "type": "boolean"
+                            },
+                            "camera_shake": {
+                                "type": "string",
+                                "enum": [
+                                    "none",
+                                    "light",
+                                    "heavy"
+                                ]
+                            },
+                            "hitstop_ms": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 300
+                            },
+                            "speed_lines": {
+                                "type": "boolean"
+                            },
+                            "zoom_pan": {
+                                "type": "string",
+                                "enum": [
+                                    "zoom_in",
+                                    "zoom_out",
+                                    "pan_left",
+                                    "pan_right",
+                                    "static"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
