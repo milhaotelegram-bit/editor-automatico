@@ -1,0 +1,51 @@
+name: render_video
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: "Nome do arquivo de saída (sem .mp4)"
+        required: false
+        default: "teste-01"
+      storyboard_path:
+        description: "Caminho do storyboard JSON"
+        required: false
+        default: "scripts/sample_storyboard.json"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar FFmpeg e fontes
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Instalar dependências Python
+        run: pip install -r scripts/requirements.txt
+
+      - name: Renderizar vídeo MP4 vertical
+        env:
+          JOB_ID: ${{ inputs.job_id || 'teste-01' }}
+          STORYBOARD_PATH: ${{ inputs.storyboard_path || 'scripts/sample_storyboard.json' }}
+        run: |
+          mkdir -p out
+          python scripts/render.py --storyboard "$STORYBOARD_PATH" --output "out/${JOB_ID}.mp4"
+
+      - name: Publicar MP4 como Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: animeforge-${{ inputs.job_id || 'teste-01' }}
+          path: out/*.mp4
+          if-no-files-found: error
