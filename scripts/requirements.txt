@@ -1,0 +1,4 @@
+edge-tts
+Pillow
+jsonschema
+
