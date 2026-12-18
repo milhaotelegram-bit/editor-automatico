@@ -1,0 +1,130 @@
+{
+  "title": "Duelo no Telhado - Kael vs Ryuji",
+  "style_preset": "shonen_cel_shaded",
+  "aspect_ratio": "9:16",
+  "total_duration_sec": 18,
+  "characters": [
+    {
+      "id": "kael",
+      "name": "Kael",
+      "visual_lock": "young fighter, spiky black hair, dark jacket with electric blue aura",
+      "voice_style": "determined_male_ptbr"
+    },
+    {
+      "id": "ryuji",
+      "name": "Ryuji",
+      "visual_lock": "rival warrior, silver swept hair, red scarf, orange flame aura",
+      "voice_style": "intense_male_ptbr"
+    }
+  ],
+  "scenes": [
+    {
+      "index": 1,
+      "duration_sec": 3,
+      "shot_type": "wide_shot",
+      "is_flow_highlight": false,
+      "image_prompt": "Two anime rivals facing each other on a rainy rooftop at night, dramatic lightning",
+      "motion_prompt": "Slow camera push in as rain falls",
+      "dialogue_ptbr": "Você finalmente chegou, Ryuji.",
+      "narration_ptbr": "Sob a tempestade noturna, o duelo começa.",
+      "sfx": "thunder",
+      "fx": {
+        "impact_frame": false,
+        "camera_shake": "none",
+        "hitstop_ms": 0,
+        "speed_lines": false,
+        "zoom_pan": "zoom_in"
+      }
+    },
+    {
+      "index": 2,
+      "duration_sec": 3,
+      "shot_type": "close-up",
+      "is_flow_highlight": false,
+      "image_prompt": "Close-up of Kael clenching his fist wrapped in crackling blue energy",
+      "motion_prompt": "Energy sparks flaring upward",
+      "dialogue_ptbr": "Hoje eu não vou recuar!",
+      "narration_ptbr": "Kael libera sua aura elétrica.",
+      "sfx": "energy_charge",
+      "fx": {
+        "impact_frame": false,
+        "camera_shake": "light",
+        "hitstop_ms": 80,
+        "speed_lines": true,
+        "zoom_pan": "zoom_in"
+      }
+    },
+    {
+      "index": 3,
+      "duration_sec": 3,
+      "shot_type": "dutch_angle",
+      "is_flow_highlight": true,
+      "image_prompt": "Dynamic aerial clash between blue lightning fist and orange flame kick",
+      "motion_prompt": "Explosive mid-air collision with shockwave ring",
+      "dialogue_ptbr": "Toma isso!",
+      "narration_ptbr": "O primeiro impacto corta o céu!",
+      "sfx": "punch_impact",
+      "fx": {
+        "impact_frame": true,
+        "camera_shake": "heavy",
+        "hitstop_ms": 150,
+        "speed_lines": true,
+        "zoom_pan": "zoom_out"
+      }
+    },
+    {
+      "index": 4,
+      "duration_sec": 3,
+      "shot_type": "extreme_close-up",
+      "is_flow_highlight": false,
+      "image_prompt": "Extreme close-up of Ryuji grinning with glowing amber eyes",
+      "motion_prompt": "Fast snap zoom onto eyes",
+      "dialogue_ptbr": "Nada mal... mas é só o começo.",
+      "narration_ptbr": "Ryuji sorri diante da pressão.",
+      "sfx": "whoosh",
+      "fx": {
+        "impact_frame": false,
+        "camera_shake": "none",
+        "hitstop_ms": 60,
+        "speed_lines": true,
+        "zoom_pan": "pan_right"
+      }
+    },
+    {
+      "index": 5,
+      "duration_sec": 3,
+      "shot_type": "low_angle",
+      "is_flow_highlight": true,
+      "image_prompt": "Low angle shot of twin energy pillars, blue and orange, ripping through storm clouds",
+      "motion_prompt": "Camera rises violently as shockwave expands",
+      "dialogue_ptbr": "Golpe final!",
+      "narration_ptbr": "Dois poderes absolutos colidem!",
+      "sfx": "shockwave",
+      "fx": {
+        "impact_frame": true,
+        "camera_shake": "heavy",
+        "hitstop_ms": 200,
+        "speed_lines": true,
+        "zoom_pan": "pan_left"
+      }
+    },
+    {
+      "index": 6,
+      "duration_sec": 3,
+      "shot_type": "over_the_shoulder",
+      "is_flow_highlight": false,
+      "image_prompt": "Smoke clearing over broken rooftop tiles, two silhouettes still standing",
+      "motion_prompt": "Slow pull back through drifting embers",
+      "dialogue_ptbr": "Ainda não acabou...",
+      "narration_ptbr": "Quem cairá primeiro? Parte dois em breve.",
+      "sfx": "explosion",
+      "fx": {
+        "impact_frame": false,
+        "camera_shake": "light",
+        "hitstop_ms": 0,
+        "speed_lines": false,
+        "zoom_pan": "zoom_out"
+      }
+    }
+  ]
+}
