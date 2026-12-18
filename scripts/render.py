@@ -156,7 +156,7 @@ def make_placeholder(scene: dict, total_scenes: int, out_path: Path, title: str)
     )
 
 
-hint = f"Substitua em: assets/scene_{scene['index']:02d}.png ou .mp4"
+    hint = f"Substitua em: assets/scene_{scene['index']:02d}.png ou .mp4"
     draw.rounded_rectangle([left + 45, bottom - 155, right - 45, bottom - 85], radius=12, fill=(28, 34, 48))
     draw.text((WIDTH // 2, bottom - 120), hint, fill=(190, 206, 224), font=font_small, anchor="mm")
 
